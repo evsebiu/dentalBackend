@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: dental-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dental
+      POSTGRES_USER: dental
+      POSTGRES_PASSWORD: dentaltemporarypass
+    ports:
+      - "5433:5432"
+    volumes:
+      - dental_data:/var/lib/postgresql/data
+
+volumes:
+  dental_data:
